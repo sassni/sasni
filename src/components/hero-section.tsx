@@ -1,139 +1,162 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
-import { Download, Mail } from "lucide-react"
-import AnimatedScrollIndicator from "./animated-scroll-indicator"
+import { ArrowUpRight, Check, Copy, Download, Phone } from "lucide-react"
+import { useState } from "react"
+import LiveClock from "./live-clock"
+
+const EMAIL = "shazni121@gmail.com"
+
+const facts = [
+  {
+    title: "I ship products end to end.",
+    note: "From Figma to the App Store, Google Play and AWS.",
+  },
+  {
+    title: "I make AI do the useful parts.",
+    note: "LLM features that never guess the math.",
+  },
+  {
+    title: "I'm currently building MessageFuture.",
+    note: "Future messages, digital legacy and AI Twins.",
+  },
+]
+
+const links = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sasni" },
+  { label: "GitHub", href: "https://github.com/sassni" },
+]
+
+const PHONE = { display: "+94 71 334 4861", href: "tel:+94713344861" }
 
 export default function HeroSection() {
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const [copied, setCopied] = useState(false)
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const isDark = mounted && resolvedTheme === "dark"
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
 
   return (
-    <section id="home" className="relative flex min-h-screen flex-col items-center justify-center px-4 py-20 pt-32">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+    <motion.section
+      id="home"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="lg:h-full lg:min-h-0"
+    >
+      <div
+        data-lenis-prevent
+        className="no-scrollbar relative flex flex-col overflow-hidden rounded-[2rem] border border-border bg-card p-6 sm:p-8 lg:h-full lg:[@media(max-height:760px)]:p-6 lg:overflow-y-auto"
       >
-        <motion.h1
-          className={`font-sans text-5xl font-extrabold tracking-widest md:tracking-[0.6em] md:mr-[-0.6em] md:text-7xl lg:text-9xl text-center transition-colors duration-500 ${isDark
-            ? "bg-gradient-to-r from-white via-neutral-300 to-neutral-500 bg-clip-text text-transparent"
-            : "bg-gradient-to-r from-black via-neutral-700 to-neutral-500 bg-clip-text text-transparent"
-            }`}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          style={{ willChange: "transform" }}
-        >
-          SASNI
-        </motion.h1>
+        {/* Soft highlight */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-foreground/[0.04] blur-3xl" />
 
+        {/* Status row */}
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Open to new roles
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            <LiveClock />
+          </span>
+        </div>
 
+        {/* Name */}
+        <h1 className="relative mt-8 lg:[@media(max-height:760px)]:mt-5 text-[clamp(4rem,min(10vw,12vh),7.25rem)] font-semibold leading-[0.85] tracking-[-0.06em]">
+          Sasni
+        </h1>
+        <p className="relative mt-4 text-base font-medium sm:text-lg">Full-Stack &amp; Mobile Software Engineer</p>
+        <p className="relative text-sm text-muted-foreground">
+          AI Integrations &amp; Automation · Cloud &amp; Product Engineering
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-12 flex flex-wrap justify-center gap-4"
-        >
-          <div className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium backdrop-blur-md transform-gpu ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-black/5"}`}>
-            <Mail className="h-3 w-3" />
-            <span>shazni121@gmail.com</span>
-          </div>
-          <div className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium backdrop-blur-md transform-gpu ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-black/5"}`}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-3 w-3"
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span>+94 71 334 4861</span>
-          </div>
-          <div className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium backdrop-blur-md transform-gpu ${isDark ? "border-white/10 bg-white/5" : "border-black/10 bg-black/5"}`}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-3 w-3"
-            >
-              <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-            </svg>
-            <span>1+ Year Experience</span>
-          </div>
-        </motion.div>
+        {/* Three things */}
+        <p className="relative mt-6 lg:[@media(max-height:760px)]:mt-4 font-serif text-xl italic text-muted-foreground">
+          and here are three things about me:
+        </p>
+        <ol className="relative mt-3 space-y-3">
+          {facts.map((fact, i) => (
+            <li key={fact.title} className="flex gap-4">
+              <span className="w-4 shrink-0 font-serif text-xl italic leading-6 text-muted-foreground">{i + 1}</span>
+              <div>
+                <p className="font-medium leading-6">{fact.title}</p>
+                <p className="text-sm text-muted-foreground">{fact.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <motion.div
-            className="group relative inline-block rounded-full"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {/* Custom Glow Element */}
-            <div className="absolute -inset-0.5 rounded-full bg-gradient-to-r from-sky-400 to-cyan-500 blur opacity-0 transition duration-500 group-hover:opacity-100" />
-            
+        {/* Contact */}
+        <div aria-hidden className="h-6 shrink-0 lg:h-auto lg:min-h-6 lg:flex-1" />
+        <div className="relative border-t border-border pt-5">
+          <div className="flex items-center justify-between gap-3">
             <a
-              href="/sasni-resume.pdf"
+              href={`mailto:${EMAIL}`}
+              className="group inline-flex min-w-0 items-center gap-1.5 text-base font-medium sm:text-lg"
+            >
+              <span className="truncate underline-offset-4 group-hover:underline">{EMAIL}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label="Copy email address"
+              title="Copy email"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href="/Sasni_SE_Resume.pdf"
               download
-              className={`relative z-10 flex items-center gap-2 overflow-hidden rounded-full px-8 py-4 font-sans text-sm font-medium transition-colors duration-300 ${
-                isDark ? "border border-white/20 bg-zinc-900 text-white" : "border border-black/20 bg-gray-100 text-black"
-              }`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
             >
-              <Download className="h-4 w-4" />
-              <span>Resume</span>
+              <Download className="h-3.5 w-3.5" />
+              Resume
             </a>
-          </motion.div>
-
-          <motion.div
-            className="group relative inline-block rounded-full"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {/* Custom Glow Element */}
-            <div className="absolute -inset-0.5 rounded-full bg-gradient-to-r from-red-500 to-rose-600 blur opacity-0 transition duration-500 group-hover:opacity-100" />
-            
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="inline-flex items-center gap-1 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-foreground/40"
+              >
+                {link.label}
+                {link.href.startsWith("http") && <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />}
+              </a>
+            ))}
             <a
-              href="mailto:shazni121@gmail.com"
-              className={`relative z-10 flex items-center gap-2 overflow-hidden rounded-full px-8 py-4 font-sans text-sm font-medium transition-colors duration-300 ${
-                isDark ? "border border-white/20 bg-zinc-900 text-white/80 hover:text-white" : "border border-black/20 bg-gray-100 text-black/80 hover:text-black"
-              }`}
+              href={PHONE.href}
+              aria-label={`Call ${PHONE.display}`}
+              title={PHONE.display}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-foreground/40"
             >
-              <Mail className="h-4 w-4" />
-              <span>Get In Touch</span>
+              <Phone className="h-3.5 w-3.5" />
+              Call
             </a>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+          </div>
 
-      {/* Scroll indicator */}
-      <AnimatedScrollIndicator />
-    </section>
+          <div className="mt-5 flex items-baseline justify-between gap-4 text-muted-foreground">
+            <p className="font-serif text-sm italic">Build things that make life better, not just easier.</p>
+            <p className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em]">© 2026</p>
+          </div>
+        </div>
+      </div>
+    </motion.section>
   )
 }

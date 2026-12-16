@@ -1,28 +1,16 @@
-import HeroSection from "@/components/hero-section"
-import AboutSection from "@/components/about-section"
-import TechStackMarquee from "@/components/tech-stack-marquee"
-import FeaturedProjects from "@/components/featured-projects"
-import ExperienceTimeline from "@/components/experience-timeline"
-import EducationSection from "@/components/education-section"
-import ConnectFooter from "@/components/connect-footer"
-import NoiseOverlay from "@/components/noise-overlay"
-import AnimatedBackground from "@/components/animated-background"
 import NavigationDock from "@/components/navigation-dock"
+import HeroSection from "@/components/hero-section"
+import ContentTabs from "@/components/content-tabs"
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-500">
-      <AnimatedBackground />
-      <NoiseOverlay />
+    // Desktop: fixed-height app shell (page never scrolls; only the right panel does).
+    // Mobile: normal document flow.
+    <main className="relative flex min-h-dvh flex-col bg-background text-foreground lg:h-dvh lg:overflow-hidden">
       <NavigationDock />
-      <div className="relative z-10">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 gap-4 px-4 pb-6 md:px-6 lg:min-h-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-6">
         <HeroSection />
-        <AboutSection />
-        <TechStackMarquee />
-        <FeaturedProjects />
-        <ExperienceTimeline />
-        <EducationSection />
-        <ConnectFooter />
+        <ContentTabs />
       </div>
     </main>
   )

@@ -1,20 +1,25 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Inter, Geist_Mono, Space_Grotesk } from "next/font/google"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
 import SmoothScroll from "@/components/smooth-scroll"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" })
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+})
 
 export const metadata: Metadata = {
   title: "sasni",
   description:
-    "Personal portfolio of Sasni - Software Engineer specializing in AI, Full Stack Development, and Modern Web Technologies",
+    "Portfolio of Sasni - Full-Stack & Mobile Software Engineer building web, iOS and Android products with React, Next.js, React Native, Python, AWS and AI integrations",
   generator: "sasni",
 }
 
@@ -32,13 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`font-sans antialiased ${inter.variable} ${spaceGrotesk.variable}`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
+      <body
+        className={`font-sans antialiased ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      >
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>
         <Analytics />
