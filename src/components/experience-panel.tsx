@@ -21,7 +21,7 @@ export const experiences = [
   {
     title: "Software Engineer (Full Stack)",
     company: "NukyLabs LLC",
-    note: "Software Engineer since Jun 2026 · Associate Software Engineer, Sep 2025 – Aug 2026",
+    note: "Software Engineer since Jun 2026 · Associate Software Engineer, Sep 2025 – May 2026",
     period: "Sep 2025 – Present",
     details: [
       "Built MessageFuture, a secure emotional-messaging platform for scheduling encrypted messages and AI interactions",
